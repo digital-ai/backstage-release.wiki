@@ -12,7 +12,7 @@
 * [GITHUB Integrations for Login](https://github.com/digital-ai/backstage-release/wiki/GITHUB-Integrations-for-Login)
 * [Permissions setup for developer](https://github.com/digital-ai/backstage-release/wiki/Permissions-setup-for-developer)
 
-### How to access?
+### How it looks like?
 
 Open your Backstage application and select a digital.ai release from the sidebar.
 
@@ -24,8 +24,6 @@ Release plugin page is displayed. It contains active release details such as rel
 ![image](https://github.com/digital-ai/backstage-release/assets/88083340/74f59f10-1e5a-4627-a97e-57bbdd1617f4)
 
 ### Confluence Links
-
-Documentation links:
 
 Explore backstage
 https://digitalai.atlassian.net/wiki/spaces/Labs/pages/77206355969/S-102493+-+Explore+backstage
