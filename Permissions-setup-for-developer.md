@@ -106,6 +106,6 @@ permission:
   enabled: true
 ```
 
-### Configuration to enable permissions
+### Secure digital.ai release menu and routes
 
-[Enabling permissions](https://github.com/digital-ai/backstage-release/wiki/Permissions)
+[Enabling permissions for release](https://github.com/digital-ai/backstage-release/wiki/Permissions)
