@@ -105,3 +105,7 @@ async function main() {
 permission:
   enabled: true
 ```
+
+### Configuration to test permissions
+
+[Enabling permissions](https://github.com/digital-ai/backstage-release/wiki/Permissions)
