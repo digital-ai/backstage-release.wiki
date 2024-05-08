@@ -106,6 +106,6 @@ permission:
   enabled: true
 ```
 
-### Configuration to test permissions
+### Configuration to enable permissions
 
 [Enabling permissions](https://github.com/digital-ai/backstage-release/wiki/Permissions)
