@@ -5,7 +5,7 @@ Welcome to the backstage-release wiki!
 * Install [Backend Plugin](https://github.com/digital-ai/backstage-release/wiki/DAI-Release-Plugin-%E2%80%90-Backend)
 * Configure [Permissions](https://github.com/digital-ai/backstage-release/wiki/Permissions)
 * [Create API key in release](https://github.com/digital-ai/backstage-release/wiki/Using-API-Key-from-Release)
-* Warnings and Error messages
+* [Warnings and Error messages](https://github.com/digital-ai/backstage-release/wiki/Warnings-and-Error-Messages)
 
 Open your Backstage application and select a digital.ai release from the sidebar.
 
