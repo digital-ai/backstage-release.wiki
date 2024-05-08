@@ -1,9 +1,3 @@
-### Pre setup for developer 
-
-If you would like to test permissions in local backstage follow the below link.
-
-[Developer Setup](https://github.com/digital-ai/backstage-release/wiki/Permissions-setup-for-developer)
-
 ### Enabling Permissions
 
 The DAI release plugin supports the permissions framework, the following sections outline how you can use them with the assumption that you have the permissions framework setup and working.
@@ -87,3 +81,9 @@ class TestPermissionPolicy implements PermissionPolicy {
 ```
 
 Note: The group "group:default/backstage-admins" is simply an example and might not exist. You can point this to any group you have in your catalog instead.
+
+### Setup for developer testing
+
+If you would like to test permissions in local backstage follow the below link.
+
+[Developer Setup](https://github.com/digital-ai/backstage-release/wiki/Permissions-setup-for-developer)
