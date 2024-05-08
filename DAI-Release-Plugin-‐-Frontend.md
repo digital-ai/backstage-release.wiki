@@ -9,6 +9,7 @@ The frontend plugin needs to be added to your application. To do so:
 
    ```// In packages/app/src/App.tsx
    import {ReleaseSvgIcon} from '@digital-ai/plugin-dai-release';
+
    const routes = (
         <FlatRoutes>
            {/* ...other routes */}
@@ -18,5 +19,6 @@ The frontend plugin needs to be added to your application. To do so:
 
    ```// In packages/app/src/components/Root/Root.tsx
    import {ReleaseSvgIcon} from '@digital-ai/plugin-dai-release'
+
    <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="digital.ai release" />
    ```
