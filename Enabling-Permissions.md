@@ -84,4 +84,4 @@ Note: The group "group:default/backstage-admins" is simply an example and might 
 
 If you would like to test permissions in local backstage follow the below link.
 
-[Developer Setup](https://github.com/digital-ai/backstage-release/wiki/Permissions-setup-for-developer)
+[Developer Setup](https://github.com/digital-ai/backstage-release/wiki/Permissions-setup-for-Dev-Testing)
