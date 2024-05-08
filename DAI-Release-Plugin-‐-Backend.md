@@ -44,3 +44,4 @@ daiRelease:
   host: { HOST } #http://digital-ai.release.com:4516
   token: ${apiKey}
 ```
+${apiKey} - Release API key
