@@ -10,7 +10,7 @@
 ### Developer Notes
 
 * [GITHUB Integrations for Login](https://github.com/digital-ai/backstage-release/wiki/GITHUB-Integrations-for-Login)
-* [Permissions setup for developer](https://github.com/digital-ai/backstage-release/wiki/Permissions-setup-for-developer)
+* [Permissions setup for testing](https://github.com/digital-ai/backstage-release/wiki/Permissions-setup-for-Dev-Testing)
 
 ### How it looks like?
 
