@@ -1,0 +1,83 @@
+### Enabling Permissions
+
+The DAI release plugin supports the permissions framework, the following sections outline how you can use them with the assumption that you have the permissions framework setup and working.
+
+Note: These sections are intended as guidance and are completely optional. The dai-release plugin will work with the permission framework off or on without any specific policy setup.
+
+### Secure Sidebar Option
+
+To use the permission framework to secure the Digital.ai Release sidebar option you'll want to do the following:
+
+1. Add the @backstage/plugin-dai-release-common package to your frontend app:
+
+```
+yarn --cwd packages/backend add @digital-ai/plugin-dai-release-common
+```
+
+2. Add permission to your sidebar
+
+```
+// In packages/app/src/components/Root/Root.tsx file
+import { daiReleaseViewPermission } from '@digital-ai/plugin-dai-release-common';
+import { RequirePermission } from '@backstage/plugin-permission-react';
+
+-   <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="Digital.ai Release" />
++   <RequirePermission permission={daiReleaseViewPermission} errorPage={<></>}>
++     <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="Digital.ai Release" />
++   </RequirePermission>
+```
+
+### Secure the dai-release Route
+
+1. Add the @backstage/plugin-dai-release-common package to your frontend app (skip this step if you've already done this):
+```
+yarn --cwd packages/app add @backstage/plugin-dai-release-common
+```
+
+2. Add permissions to your dai-release route
+
+```
+// In packages/app/src/App.tsx
+import { daiReleaseViewPermission } from '@digital-ai/plugin-dai-release-common';
+
+-   <Route path="/dai-release" element={<DaiReleasePage />} />
++   <Route path="/dai-release" element={
++     <RequirePermission permission={daiReleaseViewPermission}>
++       <DaiReleasePage/>
++     </RequirePermission>
++     }
++   />
+```
+
+### Permission Policy
+
+1.	Add the @backstage/plugin-dai-release-common package to your backend app
+
+```
+yarn --cwd packages/backend add @backstage/plugin-dai-release-common
+```
+
+2. Here is an example permission policy that you might use to secure the Digital.ai Release plugin:
+
+```
+// In packages/backend/src/plugins/permission.ts
+import { daiReleaseViewPermission } from "@digital-ai/plugin-dai-release-common";
+
+class TestPermissionPolicy implements PermissionPolicy {
+  async handle(request: PolicyQuery): Promise<PolicyDecision> {
+    if (isPermission(request.permission, daiReleaseViewPermission)) {
+      if (
+        user?.identity.ownershipEntityRefs.includes(
+          'group:default/backstage-admins',
+        )
+      ) {
+        return { result: AuthorizeResult.ALLOW };
+      }
+      return { result: AuthorizeResult.DENY };
+    }
+    return { result: AuthorizeResult.ALLOW };
+  }
+}
+```
+
+Note: The group "group:default/backstage-admins" is simply an example and might not exist. You can point this to any group you have in your catalog instead.
