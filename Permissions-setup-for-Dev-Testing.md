@@ -108,4 +108,4 @@ permission:
 
 ### Secure digital.ai release menu and routes
 
-[Enabling permissions for release](https://github.com/digital-ai/backstage-release/wiki/Permissions)
+[Enabling permissions for release](https://github.com/digital-ai/backstage-release/wiki/Enabling-Permissions)
