@@ -39,9 +39,9 @@ async function main() {
 
 4. Configure the release instance by adding the following to your app-config.yaml files
 
-```
-daiRelease:
-  host: { HOST } #http://digital-ai.release.com:4516
-  token: ${apiKey}
-```
-  ${apiKey} - Release API key
+   ```
+   daiRelease:
+     host: { HOST } #http://digital-ai.release.com:4516
+     token: ${apiKey}
+   ```
+   ${apiKey} - Release API key
