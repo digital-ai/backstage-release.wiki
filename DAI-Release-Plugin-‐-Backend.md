@@ -8,18 +8,25 @@
 
 ```
 // packages/backend/src/plugins/dai-release.ts
-import { createRouter } from '@digital-ai/plugin-dai-release-backend';
+import { createRouter } from "@digital-ai/plugin-dai-release-backend";
 import { Router } from 'express';
-import type { PluginEnvironment } from '../types';
-export default function createPlugin(
-  env: PluginEnvironment,
+import { PluginEnvironment } from '../types';
+
+export default async function createPlugin(
+    env: PluginEnvironment,
 ): Promise<Router> {
-  return createRouter({
-    logger: env.logger,
-    config: env.config,
-    permissions: env.permissions
-  });
+    // Here is where you will add all of the required initialization code that
+    // your backend plugin needs to be able to start!
+
+    // The env contains a lot of goodies, but our router currently only
+    // needs a logger
+    return await createRouter({
+        logger: env.logger,
+        config: env.config,
+		permissions: env.permissions
+    });
 }
+
 ```
 
 3. Modify your backend router to expose the APIs for release backend.
