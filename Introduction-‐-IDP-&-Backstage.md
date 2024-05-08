@@ -1,5 +1,3 @@
-# **Welcome to the backstage-release wiki!**
-
 ### What is an Internal Developer Platform (IDP)?
 Internal Developer Platform (IDP) stands as a comprehensive framework comprising of tools, services, and infrastructure. Its main purpose is to streamline the software development process for application developers.
 
