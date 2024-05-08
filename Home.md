@@ -3,7 +3,7 @@ Welcome to the backstage-release wiki!
 * [Introduction](https://github.com/digital-ai/backstage-release/wiki/Introduction) about IDP, Backstage and release plugin features
 * Install [Frontend Plugin](https://github.com/digital-ai/backstage-release/wiki/DAI-Release-Plugin-%E2%80%90-Frontend)
 * Install [Backend Plugin](https://github.com/digital-ai/backstage-release/wiki/DAI-Release-Plugin-%E2%80%90-Backend)
-* Configure [Permissions](https://github.com/digital-ai/backstage-release/wiki/Permissions)
+* Enabling [Permissions](https://github.com/digital-ai/backstage-release/wiki/Permissions)
 * [Create API key in release](https://github.com/digital-ai/backstage-release/wiki/Using-API-Key-from-Release)
 * [Warnings and Error messages](https://github.com/digital-ai/backstage-release/wiki/Warnings-and-Error-Messages)
 
