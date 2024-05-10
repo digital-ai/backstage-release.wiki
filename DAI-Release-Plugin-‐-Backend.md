@@ -44,7 +44,7 @@ async function main() {
   apiRouter.use('/dai-release', await daiRelease(daiReleaseEnv));
 ```
 
-4. Configure the release instance by adding the following to your app-config.yaml files
+4. Configure the release instance by adding the following to your app-config.yaml files**
 
    ```
    daiRelease:
@@ -52,3 +52,11 @@ async function main() {
      token: ${apiKey}
    ```
    ${apiKey} - Release API key
+
+### Supported Version
+
+The release plugin packages and provided steps are tested in the below versions.
+
+Backstage version: <= 1.23.0
+
+Backstage NPM package version: <= 0.5.11
