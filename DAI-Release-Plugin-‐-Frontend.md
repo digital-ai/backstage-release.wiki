@@ -26,7 +26,7 @@ The frontend plugin needs to be added to your application. To do so:
    ```
 ### Supported Version:
 
-The plugin packages and provided steps are supported and tested in the below versions.
+The plugin packages and provided steps are tested in the below versions.
 
 Backstage version: <= 1.23.0
 
