@@ -2,6 +2,39 @@ The DAI release plugin supports the permissions framework, the following section
 
 Note: These sections are intended as guidance and are completely optional. The dai-release plugin will work with the permission framework off or on without any specific policy setup.
 
+### Permission Policy
+
+1.	Add the @backstage/plugin-dai-release-common package to your backend app
+
+```
+yarn --cwd packages/backend add @backstage/plugin-dai-release-common
+```
+
+2. Here is an example permission policy that you might use to secure the Digital.ai Release plugin:
+
+```
+// In packages/backend/src/plugins/permission.ts
+import { daiReleaseViewPermission } from "@digital-ai/plugin-dai-release-common";
+
+class TestPermissionPolicy implements PermissionPolicy {
+  async handle(request: PolicyQuery): Promise<PolicyDecision> {
+    if (isPermission(request.permission, daiReleaseViewPermission)) {
+      if (
+        user?.identity.ownershipEntityRefs.includes(
+          'group:default/backstage-admins',
+        )
+      ) {
+        return { result: AuthorizeResult.ALLOW };
+      }
+      return { result: AuthorizeResult.DENY };
+    }
+    return { result: AuthorizeResult.ALLOW };
+  }
+}
+```
+
+Note: The group "group:default/backstage-admins" is simply an example and might not exist. You can point this to any group you have in your catalog instead.
+
 ### Secure Sidebar Option
 
 To use the permission framework to secure the Digital.ai Release sidebar option you'll want to do the following:
@@ -46,39 +79,6 @@ import { daiReleaseViewPermission } from '@digital-ai/plugin-dai-release-common'
 +     }
 +   />
 ```
-
-### Permission Policy
-
-1.	Add the @backstage/plugin-dai-release-common package to your backend app
-
-```
-yarn --cwd packages/backend add @backstage/plugin-dai-release-common
-```
-
-2. Here is an example permission policy that you might use to secure the Digital.ai Release plugin:
-
-```
-// In packages/backend/src/plugins/permission.ts
-import { daiReleaseViewPermission } from "@digital-ai/plugin-dai-release-common";
-
-class TestPermissionPolicy implements PermissionPolicy {
-  async handle(request: PolicyQuery): Promise<PolicyDecision> {
-    if (isPermission(request.permission, daiReleaseViewPermission)) {
-      if (
-        user?.identity.ownershipEntityRefs.includes(
-          'group:default/backstage-admins',
-        )
-      ) {
-        return { result: AuthorizeResult.ALLOW };
-      }
-      return { result: AuthorizeResult.DENY };
-    }
-    return { result: AuthorizeResult.ALLOW };
-  }
-}
-```
-
-Note: The group "group:default/backstage-admins" is simply an example and might not exist. You can point this to any group you have in your catalog instead.
 
 ### [Permissions setup for Dev Testing](https://github.com/digital-ai/backstage-release/wiki/Permissions-setup-for-Dev-Testing)
 
