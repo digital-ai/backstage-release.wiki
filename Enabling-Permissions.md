@@ -80,7 +80,7 @@ class TestPermissionPolicy implements PermissionPolicy {
 
 Note: The group "group:default/backstage-admins" is simply an example and might not exist. You can point this to any group you have in your catalog instead.
 
-### Setup for developer testing
+### [Permissions setup for Dev Testing](https://github.com/digital-ai/backstage-release/wiki/Permissions-setup-for-Dev-Testing)
 
 If you would like to test permissions in local backstage follow the below link.
 
