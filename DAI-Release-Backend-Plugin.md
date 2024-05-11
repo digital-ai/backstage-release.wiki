@@ -53,7 +53,7 @@ async function main() {
    ```
    ${apiKey} - Release API key
 
-## Supported Version
+**Supported Version**
 
 The release plugin packages and provided steps are tested in the below versions.
 
@@ -95,7 +95,7 @@ In your **packages/backend/src/index.ts** make the following changes:
    ```
    ${apiKey} - Release API key
 
-## Supported Version
+**Supported Version**
 
 The release plugin packages and provided steps are tested in the below versions.
 
