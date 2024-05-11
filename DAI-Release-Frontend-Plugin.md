@@ -24,10 +24,3 @@ The frontend plugin needs to be added to your application. To do so:
 
    <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="digital.ai release" />
    ```
-### Supported Version:
-
-The plugin packages and provided steps are tested in the below versions.
-
-Backstage version: <= 1.23.0
-
-Backstage NPM package version: <= 0.5.11
