@@ -1,6 +1,4 @@
-### Developer GITHUB Integration for Login
-
-1. Create github client id and secret
+### Create Github client id and secret
 
    Generating Github Client ID and secret
 
@@ -20,8 +18,9 @@
 
    Note down the client ID and secret.
 
+### Old Backend System - GITHUB Integration for Login
 
-2. Add the provider configuration to your app-config.yaml under the root auth configuration: Remove/replace existing auth key if present
+1. Add the provider configuration to your app-config.yaml under the root auth configuration: Remove/replace existing auth key if present
 
 ```
 auth:
@@ -34,7 +33,7 @@ auth:
         clientSecret: 138030fe26eXXXXXXXXc8e8d0cba7fd77eaf5f77
 ```
 	
-3. The following example for GitHub shows the additions needed to packages/app/src/App.tsx, and can be adapted to any of the built-in providers:
+2. The following example for GitHub shows the additions needed to packages/app/src/App.tsx, and can be adapted to any of the built-in providers:
 
 ```
 import { SignInPage } from '@backstage/core-components';
@@ -57,4 +56,83 @@ const app = createApp({
   },
 // ..
 });
+```
+
+### New Backend System - GITHUB Integration for Login
+
+1. Update the following in packages/backend/src/index.ts
+
+```diff
+const backend = createBackend();
+backend.add(import('@backstage/plugin-auth-backend'));
++ backend.add(import('@backstage/plugin-auth-backend-module-github-provider'));
+- backend.add(import('@backstage/plugin-permission-backend-module-allow-all-policy'),);
+```
+
+2. Add the provider configuration to your app-config.yaml under the root auth configuration: Remove/replace existing auth key if present
+
+```
+auth:
+  # see https://backstage.io/docs/auth/ to learn about auth providers
+  environment: development
+  providers:
+    github:
+      development:
+        clientId: Ov23liaadXXXXXnBjUrV
+        clientSecret: 138030fe26e6cd1dXXXXX8d0cba7fd77eaf5f77
+        signIn:
+          resolvers:
+            - resolver: usernameMatchingUserEntityName
+    # See https://backstage.io/docs/auth/guest/provider
+    guest: {}
+```
+	
+3. The following example for GitHub shows the additions needed to packages/app/src/App.tsx, and can be adapted to any of the built-in providers:
+
+```
+import { SignInPage } from '@backstage/core-components';
+import { githubAuthApiRef } from '@backstage/core-plugin-api';
+
+const app = createApp({
+  components: {
+    SignInPage: props => (
+      <SignInPage
+        {...props}
+        providers={[
+          'guest',
+          {
+            id: 'github-auth-provider',
+	    title: 'GitHub',
+	    message: 'Sign in using GitHub',
+	    apiRef: githubAuthApiRef
+	  },
+        ]}
+      />
+    ),
+  },
+// ..
+});
+```
+
+4. Add Github username in examples/org.yaml  file
+
+
+```
+---
+# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-user
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: <<GITHUB_USERNAME>>
+spec:
+  memberOf: [guests]
+---
+# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-group
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: guests
+spec:
+  type: team
+  children: []
 ```
