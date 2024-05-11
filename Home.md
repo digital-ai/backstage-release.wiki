@@ -47,4 +47,4 @@ Release plugin page is displayed. It contains active release details such as rel
 
 * [APIs in Backstage](https://digitalai.atlassian.net/wiki/spaces/Labs/pages/77251477833/S-97182+-+APIs+in+Backstage)
 
-### [Discussions and Demo recordings](https://devopsai.sharepoint.com/sites/XL-Development/Shared%20Documents/Forms/AllItems.aspx?FolderCTID=0x012000D7CE6D93B2D8824D9E342845C5EEA1EF&id=%2Fsites%2FXL%2DDevelopment%2FShared%20Documents%2FBackstage%20POC)
+### [Recordings - Backstage Discussions and Demo](https://devopsai.sharepoint.com/sites/XL-Development/Shared%20Documents/Forms/AllItems.aspx?FolderCTID=0x012000D7CE6D93B2D8824D9E342845C5EEA1EF&id=%2Fsites%2FXL%2DDevelopment%2FShared%20Documents%2FBackstage%20POC)
