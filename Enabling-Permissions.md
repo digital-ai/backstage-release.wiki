@@ -4,10 +4,10 @@ Note: These sections are intended as guidance and are completely optional. The d
 
 ### Permission Policy
 
-1.	Add the @backstage/plugin-dai-release-common package to your backend app
+1.	Add the @digital-ai/plugin-dai-release-common package to your backend app
 
 ```
-yarn --cwd packages/backend add @backstage/plugin-dai-release-common
+yarn --cwd packages/backend add @digital-ai/plugin-dai-release-common
 ```
 
 2. Here is an example permission policy that you might use to secure the Digital.ai Release plugin:
@@ -39,10 +39,10 @@ Note: The group "group:default/backstage-admins" is simply an example and might 
 
 To use the permission framework to secure the Digital.ai Release sidebar option you'll want to do the following:
 
-1. Add the @backstage/plugin-dai-release-common package to your frontend app:
+1. Add the @digital-ai/plugin-dai-release-common package to your frontend app:
 
 ```
-yarn --cwd packages/backend add @digital-ai/plugin-dai-release-common
+yarn --cwd packages/app add @digital-ai/plugin-dai-release-common
 ```
 
 2. Add permission to your sidebar
@@ -60,9 +60,9 @@ import { RequirePermission } from '@backstage/plugin-permission-react';
 
 ### Secure the dai-release Route
 
-1. Add the @backstage/plugin-dai-release-common package to your frontend app (skip this step if you've already done this):
+1. Add the @digital-ai/plugin-dai-release-common package to your frontend app (skip this step if you've already done this):
 ```
-yarn --cwd packages/app add @backstage/plugin-dai-release-common
+yarn --cwd packages/app add @digital-ai/plugin-dai-release-common
 ```
 
 2. Add permissions to your dai-release route
