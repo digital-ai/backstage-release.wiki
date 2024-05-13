@@ -1,4 +1,4 @@
-### Developer setup for Legacy Backend System
+### Permissions setup for Legacy Backend System
 
 1. Enable service to service authentication. Add the following in app-config.yaml
 
@@ -106,9 +106,7 @@ permission:
   enabled: true
 ```
 
-### Developer setup for New Backend System
-
-Permissions for new backend system:
+### Permissions setup for New Backend System
 
 1. Add the below package. Ignore if already added.
 
