@@ -79,6 +79,7 @@ backend.add(import('@backstage/plugin-auth-backend'));
 3. Add customer sign in resolver in packages/backend/src/index.ts
 
 ```
+import { createBackendModule } from '@backstage/backend-plugin-api';
 import {authProvidersExtensionPoint, createOAuthProviderFactory} from '@backstage/plugin-auth-node';
 import { githubAuthenticator } from '@backstage/plugin-auth-backend-module-github-provider';
 import {getDefaultOwnershipEntityRefs} from "@backstage/plugin-auth-backend";
