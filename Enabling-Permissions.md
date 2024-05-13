@@ -82,7 +82,7 @@ Note: The group "group:default/backstage-admins" is simply an example and might 
 
 ### Permission Policy - New Backend System
 
-1. Add permission policy in packages/backend/src/index.ts
+1. Here is an example permission policy in packages/backend/src/index.ts
 
 ```
 import {
