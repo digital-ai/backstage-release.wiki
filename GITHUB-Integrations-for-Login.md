@@ -74,6 +74,8 @@ backend.add(import('@backstage/plugin-auth-backend'));
 + backend.add(import('@backstage/plugin-catalog-backend-module-github/alpha'));
 - backend.add(import('@backstage/plugin-permission-backend-module-allow-all-policy'),);
 
+```
+
 3. Add customer sign in resolver in packages/backend/src/index.ts
 
 ```
@@ -92,11 +94,7 @@ const customGithubSignInResolver = createBackendModule({
       deps: { providers: authProvidersExtensionPoint },
       async init({ providers }) {
         providers.registerProvider({
-          // This ID must match the actual provider config, e.g. addressing
-          // auth.providers.github means that this must be "github".
           providerId: 'github',
-          // Use createProxyAuthProviderFactory instead if it's one of the proxy
-          // based providers rather than an OAuth based one
           factory: createOAuthProviderFactory({
             authenticator: githubAuthenticator,
             async signInResolver({ result: { fullProfile } }, ctx) {
@@ -119,7 +117,6 @@ const customGithubSignInResolver = createBackendModule({
               });
               ownershipRefs.push(userEntity)
 
-              // @ts-ignore
               return ctx.issueToken({
                 claims: {
                   sub: userEntity,
@@ -141,14 +138,12 @@ backend.add(customGithubSignInResolver);
 
 ```
 auth:
-  # see https://backstage.io/docs/auth/ to learn about auth providers
   environment: development
   providers:
     github:
       development:
         clientId: Ov23liaadXXXXXnBjUrV
         clientSecret: 138030fe26e6cd1dXXXXX8d0cba7fd77eaf5f77
-    # See https://backstage.io/docs/auth/guest/provider
     guest: {}
 ```
 
@@ -182,7 +177,6 @@ const app = createApp({
 
 ```
 ---
-# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-user
 apiVersion: backstage.io/v1alpha1
 kind: User
 metadata:
@@ -190,7 +184,6 @@ metadata:
 spec:
   memberOf: [guests]
 ---
-# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-user
 apiVersion: backstage.io/v1alpha1
 kind: User
 metadata:
@@ -200,7 +193,6 @@ metadata:
 spec:
   memberOf: [release-team]
 ---
-# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-group
 apiVersion: backstage.io/v1alpha1
 kind: Group
 metadata:
@@ -226,7 +218,6 @@ backend.add(import('@backstage/plugin-auth-backend'));
 
 ```
 auth:
-  # see https://backstage.io/docs/auth/ to learn about auth providers
   environment: development
   providers:
     github:
@@ -236,7 +227,6 @@ auth:
         signIn:
           resolvers:
             - resolver: usernameMatchingUserEntityName
-    # See https://backstage.io/docs/auth/guest/provider
     guest: {}
 ```
 	
@@ -272,7 +262,6 @@ const app = createApp({
 
 ```
 ---
-# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-user
 apiVersion: backstage.io/v1alpha1
 kind: User
 metadata:
@@ -280,7 +269,6 @@ metadata:
 spec:
   memberOf: [guests]
 ---
-# https://backstage.io/docs/features/software-catalog/descriptor-format#kind-group
 apiVersion: backstage.io/v1alpha1
 kind: Group
 metadata:
