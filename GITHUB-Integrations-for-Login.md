@@ -203,7 +203,7 @@ spec:
 
 ```
 
-### New Backend System - GITHUB Integration for Login
+### New Backend System - GITHUB Integration for Login with default sign in resolver
 
 1. Update the following in packages/backend/src/index.ts
 
