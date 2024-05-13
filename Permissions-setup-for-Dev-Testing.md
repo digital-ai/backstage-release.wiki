@@ -140,6 +140,7 @@ import {
     catalogEntityDeletePermission,
 } from '@backstage/plugin-catalog-common/alpha';
 
+// ...
 class CustomPermissionPolicy implements PermissionPolicy {
   async handle(
       request: PolicyQuery,
@@ -174,6 +175,7 @@ const customPermissionBackendModule = createBackendModule({
 });
 
 backend.add(customPermissionBackendModule);
+// ...
 ```
 
 3. Enable permission in backstage. Add the following in app-config.yaml
