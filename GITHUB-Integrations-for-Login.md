@@ -173,7 +173,7 @@ const app = createApp({
 // ..
 });
 ```
-6. Add Github username in examples/org.yaml  file
+6. Sample examples/org.yaml file
 
 ```
 ---
