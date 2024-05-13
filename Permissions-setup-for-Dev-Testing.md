@@ -117,6 +117,7 @@ yarn --cwd packages/backend add @backstage/plugin-permission-backend
 2. Add permission policy in packages/backend/src/index.ts
 
 ```
+import { createBackendModule } from '@backstage/backend-plugin-api';
 import {
   PolicyDecision,
   AuthorizeResult,
