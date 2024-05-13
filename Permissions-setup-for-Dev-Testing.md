@@ -108,7 +108,80 @@ permission:
 
 ### Developer setup for New Backend System
 
+Permissions for new backend system:
 
+1. Add the below package. Ignore if already added.
+
+```
+yarn --cwd packages/backend add @backstage/plugin-permission-backend
+```
+
+2. Add permission policy in packages/backend/src/index.ts
+
+```
+import {
+  PolicyDecision,
+  AuthorizeResult,
+  isPermission
+} from '@backstage/plugin-permission-common';
+import {
+  PermissionPolicy,
+  PolicyQuery,
+} from '@backstage/plugin-permission-node';
+import { policyExtensionPoint } from '@backstage/plugin-permission-node/alpha';
+import {
+    catalogConditions,
+    createCatalogConditionalDecision,
+} from '@backstage/plugin-catalog-backend/alpha';
+import {
+    daiDeployViewPermission
+} from "@digital-ai/plugin-dai-deploy-common";
+import {
+    catalogEntityDeletePermission,
+} from '@backstage/plugin-catalog-common/alpha';
+
+class CustomPermissionPolicy implements PermissionPolicy {
+  async handle(
+      request: PolicyQuery,
+      user?: BackstageIdentityResponse,
+  ): Promise<PolicyDecision> {
+
+    if (isPermission(request.permission, daiReleaseViewPermission)) {
+      return createCatalogConditionalDecision(
+          request.permission,
+          catalogConditions.isEntityOwner({
+            claims: user?.identity.ownershipEntityRefs ?? []
+          }),);
+    }
+
+    return {
+      result: AuthorizeResult.ALLOW,
+    };
+  }
+}
+
+const customPermissionBackendModule = createBackendModule({
+  pluginId: 'permission',
+  moduleId: 'custom-policy',
+  register(reg) {
+    reg.registerInit({
+      deps: { policy: policyExtensionPoint },
+      async init({ policy }) {
+        policy.setPolicy(new CustomPermissionPolicy());
+      },
+    });
+  },
+});
+
+backend.add(customPermissionBackendModule);
+```
+
+3. Enable permission in backstage. Add the following in app-config.yaml
+
+```
+permission:
+  enabled: true
+```
 
 ### Secure digital.ai release menu and routes
 
