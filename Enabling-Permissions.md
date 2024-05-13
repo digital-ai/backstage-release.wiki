@@ -20,7 +20,7 @@ import { daiReleaseViewPermission } from '@digital-ai/plugin-dai-release-common'
 import { RequirePermission } from '@backstage/plugin-permission-react';
 
 -   <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="Digital.ai Release" />
-+   <RequirePermission permission={daiReleaseViewPermission} errorPage={<h2>Permission Denied: Unauthorized to access the Backstage Release plugin</h2>}>
++   <RequirePermission permission={daiReleaseViewPermission} errorPage={<></>}>
 +     <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="Digital.ai Release" />
 +   </RequirePermission>
 ```
@@ -40,7 +40,7 @@ import { daiReleaseViewPermission } from '@digital-ai/plugin-dai-release-common'
 
 -   <Route path="/dai-release" element={<DaiReleasePage />} />
 +   <Route path="/dai-release" element={
-+     <RequirePermission permission={daiReleaseViewPermission}>
++     <RequirePermission permission={daiReleaseViewPermission} errorPage={<h2>Permission Denied: Unauthorized to access the Backstage Release plugin</h2>}>
 +       <DaiReleasePage/>
 +     </RequirePermission>
 +     }
