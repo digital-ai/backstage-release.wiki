@@ -20,7 +20,7 @@ import { daiReleaseViewPermission } from '@digital-ai/plugin-dai-release-common'
 import { RequirePermission } from '@backstage/plugin-permission-react';
 
 -   <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="Digital.ai Release" />
-+   <RequirePermission permission={daiReleaseViewPermission} errorPage={<></>}>
++   <RequirePermission permission={daiReleaseViewPermission} errorPage={<h2>Permission Denied: Unauthorized to access the Backstage Release plugin</h2>}>
 +     <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="Digital.ai Release" />
 +   </RequirePermission>
 ```
