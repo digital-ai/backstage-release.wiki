@@ -132,8 +132,8 @@ import {
     createCatalogConditionalDecision,
 } from '@backstage/plugin-catalog-backend/alpha';
 import {
-    daiDeployViewPermission
-} from "@digital-ai/plugin-dai-deploy-common";
+    daiReleaseViewPermission
+} from "@digital-ai/plugin-dai-release-common";
 import {
     catalogEntityDeletePermission,
 } from '@backstage/plugin-catalog-common/alpha';
@@ -146,11 +146,14 @@ class CustomPermissionPolicy implements PermissionPolicy {
   ): Promise<PolicyDecision> {
 
     if (isPermission(request.permission, daiReleaseViewPermission)) {
-      return createCatalogConditionalDecision(
-          request.permission,
-          catalogConditions.isEntityOwner({
-            claims: user?.identity.ownershipEntityRefs ?? []
-          }),);
+      if (
+          user?.identity.ownershipEntityRefs.includes(
+              'group:default/backstage-admins',
+          )
+      ) {
+        return { result: AuthorizeResult.ALLOW };
+      }
+      return { result: AuthorizeResult.DENY };
     }
 
     return {
