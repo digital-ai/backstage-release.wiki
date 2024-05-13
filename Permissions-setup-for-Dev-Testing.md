@@ -1,4 +1,4 @@
-### Developer setup to test permissions
+### Developer setup for legacy backend System
 
 1. Enable service to service authentication. Add the following in app-config.yaml
 
