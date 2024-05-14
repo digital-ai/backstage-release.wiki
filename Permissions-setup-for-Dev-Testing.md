@@ -114,7 +114,16 @@ permission:
 yarn --cwd packages/backend add @backstage/plugin-permission-backend
 ```
 
-2. Add permission policy in packages/backend/src/index.ts
+2. Update the following in packages/backend/src/index.ts
+
+```diff
+const backend = createBackend();
+backend.add(import('@backstage/plugin-auth-backend'));
+- backend.add(import('@backstage/plugin-permission-backend-module-allow-all-policy'),);
+
+```
+
+3. Add permission policy in packages/backend/src/index.ts
 
 ```
 import { createBackendModule } from '@backstage/backend-plugin-api';
@@ -180,7 +189,7 @@ backend.add(customPermissionBackendModule);
 // ...
 ```
 
-3. Enable permission in backstage. Add the following in app-config.yaml
+4. Enable permission in backstage. Add the following in app-config.yaml
 
 ```
 permission:
