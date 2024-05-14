@@ -149,7 +149,6 @@ auth:
 5. The following example for GitHub shows the additions needed to packages/app/src/App.tsx, and can be adapted to any of the built-in providers:
 
 ```
-import { SignInPage } from '@backstage/core-components';
 import { githubAuthApiRef } from '@backstage/core-plugin-api';
 
 const app = createApp({
@@ -231,7 +230,6 @@ auth:
 3. The following example for GitHub shows the additions needed to packages/app/src/App.tsx, and can be adapted to any of the built-in providers:
 
 ```
-import { SignInPage } from '@backstage/core-components';
 import { githubAuthApiRef } from '@backstage/core-plugin-api';
 
 const app = createApp({
