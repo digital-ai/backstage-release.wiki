@@ -66,14 +66,12 @@ const app = createApp({
 yarn --cwd packages/backend add @backstage/plugin-catalog-backend-module-github
 ```
 
-2. Update the following in packages/backend/src/index.ts
+2. Add the following in packages/backend/src/index.ts
 
 ```diff
 const backend = createBackend();
 backend.add(import('@backstage/plugin-auth-backend'));
 + backend.add(import('@backstage/plugin-catalog-backend-module-github/alpha'));
-- backend.add(import('@backstage/plugin-permission-backend-module-allow-all-policy'),);
-
 ```
 
 3. Add customer sign in resolver in packages/backend/src/index.ts
@@ -212,7 +210,6 @@ spec:
 const backend = createBackend();
 backend.add(import('@backstage/plugin-auth-backend'));
 + backend.add(import('@backstage/plugin-auth-backend-module-github-provider'));
-- backend.add(import('@backstage/plugin-permission-backend-module-allow-all-policy'),);
 ```
 
 2. Add the provider configuration to your app-config.yaml under the root auth configuration: Remove/replace existing auth key if present
