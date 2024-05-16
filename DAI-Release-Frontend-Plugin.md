@@ -9,7 +9,7 @@ The frontend plugin needs to be added to your application. To do so:
 
    ```
    // In packages/app/src/App.tsx
-   import {DaiReleasePage} from '@digital-ai/plugin-dai-release';
+   + import {DaiReleasePage} from '@digital-ai/plugin-dai-release';
 
    const routes = (
         <FlatRoutes>
