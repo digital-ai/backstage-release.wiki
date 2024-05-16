@@ -7,7 +7,7 @@ The frontend plugin needs to be added to your application. To do so:
 
    Modify your app routes in App.tsx to include the ReleaseHomePage component exported from the plugin, for example:
 
-   ```
+   ```diff
    // In packages/app/src/App.tsx
    + import {DaiReleasePage} from '@digital-ai/plugin-dai-release';
 
@@ -18,7 +18,7 @@ The frontend plugin needs to be added to your application. To do so:
     ```
 3. Add Digital.ai Release to your app Sidebar:
 
-   ```
+   ```diff
    // In packages/app/src/components/Root/Root.tsx
    // ...
    + import {ReleaseSvgIcon} from '@digital-ai/plugin-dai-release'
