@@ -20,7 +20,14 @@ The frontend plugin needs to be added to your application. To do so:
 
    ```
    // In packages/app/src/components/Root/Root.tsx
+   // ...
    + import {ReleaseSvgIcon} from '@digital-ai/plugin-dai-release'
+   // ...
 
-   + <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="digital.ai release" />
+   // ...
+   // Add it under a SidebarGroup
+   <SidebarScrollWrapper>
+          <SidebarItem icon={MapIcon} to="tech-radar" text="Tech Radar" />
+        + <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="digital.ai release" />
+   // ...
    ```
