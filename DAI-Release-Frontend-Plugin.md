@@ -31,5 +31,5 @@ The frontend plugin needs to be added to your application. To do so:
       <SidebarScrollWrapper>
           <SidebarItem icon={MapIcon} to="tech-radar" text="Tech Radar" />
    +      <SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="digital.ai release" />
-   // ...
+          // ...
    ```
