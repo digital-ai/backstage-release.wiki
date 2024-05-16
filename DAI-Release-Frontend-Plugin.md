@@ -14,7 +14,7 @@ The frontend plugin needs to be added to your application. To do so:
    const routes = (
         <FlatRoutes>
            {/* ...other routes */}
-           <Route path="/dai-release" element={<DaiReleasePage/>}/>
+           + <Route path="/dai-release" element={<DaiReleasePage/>}/>
     ```
 3. Add Digital.ai Release to your app Sidebar:
 
