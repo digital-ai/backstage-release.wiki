@@ -22,7 +22,7 @@ node -p 'require("crypto").randomBytes(24).toString("base64")'
 + const tokenManager = ServerTokenManager.fromConfig(config, { logger: root });
 ```
 
-3. If you have done GITHUB Integrations for Login already for old backend system, then in auth.ts file u need to to some changes  packages/backend/src/plugins/auth.ts
+3. If we have done [GITHUB Integrations for Login](https://github.com/digital-ai/backstage-release/wiki/GITHUB-Integrations-for-Login#old-backend-system---github-integration-for-login) already for old backend system, then in packages/backend/src/plugins/auth.ts file we need to do the following changes 
 
 ```
 import {DEFAULT_NAMESPACE, stringifyEntityRef} from "@backstage/catalog-model";
