@@ -22,13 +22,50 @@ node -p 'require("crypto").randomBytes(24).toString("base64")'
 + const tokenManager = ServerTokenManager.fromConfig(config, { logger: root });
 ```
 
-3. Add the below package. Ignore if already added.
+3. If you have done GITHUB Integrations for Login already for old backend system, then in auth.ts file u need to to some changes  packages/backend/src/plugins/auth.ts
+
+```
+import {DEFAULT_NAMESPACE, stringifyEntityRef} from "@backstage/catalog-model";
+
+//..
+      github: providers.github.create({
+        signIn: {
+          async resolver(_, ctx) {
+            const { entity } = await ctx.findCatalogUser({
+              annotations: {
+                'digital.ai/email': 'test',
+              },
+            });
+            const accessToken = _.result.accessToken
+            const ownershipRefs = getDefaultOwnershipEntityRefs(entity);
+            const userEntity = stringifyEntityRef({
+              kind: 'User',
+              name: _.profile.displayName,
+              namespace: "default",
+            });
+            ownershipRefs.push(userEntity)
+
+            // @ts-ignore
+            return ctx.issueToken({
+              claims: {
+                sub: userEntity,
+                ent: ownershipRefs,
+                authToken: accessToken,
+              },
+            });
+          },
+          // resolver: providers.github.resolvers.usernameMatchingUserEntityName(),
+        },
+      }),
+```
+
+4. Add the below package. Ignore if already added.
 
 ```
 yarn --cwd packages/backend add @backstage/plugin-permission-backend
 ```
 
-4. Create packages/backend/src/plugins/permission.ts
+5. Create packages/backend/src/plugins/permission.ts
 
 ```
 import { createRouter } from '@backstage/plugin-permission-backend';
@@ -84,7 +121,7 @@ export default async function createPlugin(
 }
 ```
 
-5. Configure permissions in \packages\backend\src\index.ts
+6. Configure permissions in \packages\backend\src\index.ts
 
 ```
 // packages/backend/src/index.ts
@@ -99,7 +136,7 @@ async function main() {
   apiRouter.use('/permission', await permission(permissionEnv));
 ```
 
-6. Enable permission in backstage. Add the following in app-config.yaml
+7. Enable permission in backstage. Add the following in app-config.yaml
 
 ```
 permission:
