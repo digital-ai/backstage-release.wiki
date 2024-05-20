@@ -1,5 +1,5 @@
 # Branches
-- `master` is the currently deployed release
+- `main` is the currently deployed release
 - `develop` is the active development branch which will be used for future release
 - `release-x.0` is the future major release
 
@@ -7,8 +7,8 @@
 - Create `release-x.0` branch and work until ready
 - As needed, run the `release-candidate` workflow until satisfied with the release
 - When ready, execute the **rebase process** below.
-- If any changes to `develop` haven't been merged with `master` you'll need to trigger a release for that before proceeding.
-- When everything is ready and all tests have passed, cut a new release to merge `release-x.0` into `master`
+- If any changes to `develop` haven't been merged with `main` you'll need to trigger a release for that before proceeding.
+- When everything is ready and all tests have passed, cut a new release to merge `release-x.0` into `main`
 
 ## Rebase Process
 ```
