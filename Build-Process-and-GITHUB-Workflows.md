@@ -1,6 +1,6 @@
 ### Build process
 
-* Create TIKET_ID branch from main branch
+* Create a new branch with Agility TIKET_ID from main branch
 * Work on the story until its ready
 * Create PR as in [PR Template](https://github.com/digital-ai/backstage-release/wiki/PR-Template)
 * Follow the PR title Standards
