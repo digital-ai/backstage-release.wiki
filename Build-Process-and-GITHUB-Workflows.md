@@ -60,10 +60,10 @@ Based on changes on the particular directory, build process will start
 
 ### Publishing to NPM Repository
 
-The workflows *-publish.yaml should be executed for their respective modules.
-Select the branch to publish
-Select the NPM/GITHUB publish checkbox to publish in its respective registry
-Click Run Workflow to run
+* The workflows *-publish.yaml should be executed for their respective modules.
+* Select the branch to publish
+* Select the NPM/GITHUB publish checkbox to publish in its respective registry
+* Click Run Workflow to run
 
 ![image](https://github.com/digital-ai/backstage-release/assets/88083340/1bce873e-f278-465d-b1ee-cf5fcb1c5672)
 
