@@ -1,4 +1,4 @@
-Workflow files
+**Workflow files**
 
 dai-release-backend-publish.yaml - Publish dai-release-backend plugin to GITHUB/NPM repositories and creates a tag release. This is a manual step
 
