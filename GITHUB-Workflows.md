@@ -1,4 +1,4 @@
-Build process:
+### Build process
 
 When a PR is merged to main branch
 
