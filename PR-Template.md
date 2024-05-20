@@ -10,6 +10,7 @@
   - MAJOR Release is used when there are breaking changes involved
   - MINOR Release is used when enhancements are introduced
   - PATCH Release is used for defects, security, tech chores, etc.
+  - pre-alpha Release is used for temporary versions.
   - Note:
     - Based on the commit messages, increment the version from the latest release.
     - Push the bumped npm version in package.json back into the repo.
