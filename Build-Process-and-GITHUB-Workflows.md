@@ -32,7 +32,7 @@ PR title should follows correct format.
     - Based on the commit messages, increment the version from the latest release.
     - Push the bumped npm version in package.json back into the repo.
     - Push a tag for the new version back into the repo.
-    - [For more details on versioning](https://github.com/phips28/gh-action-bump-version/blob/master/README.md) 
+    - [For more details on versioning](https://github.com/phips28/gh-action-bump-version/blob/master/README.md)
 ```
 
 It will look for changes in dai-release-common, dai-release and dai-release-backend
