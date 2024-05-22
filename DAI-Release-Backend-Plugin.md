@@ -44,14 +44,35 @@ async function main() {
   apiRouter.use('/dai-release', await daiRelease(daiReleaseEnv));
 ```
 
-4. Configure the release instance by adding the following to your app-config.yaml files**
+4. Configure the Release instance by adding the following to your app-config.yaml files.
 
-   ```
-   daiRelease:
-     host: { HOST } #http://digital-ai.release.com:4516
-     token: ${apiKey}
-   ```
-   ${apiKey} - Release API key
+ **Tip:** Release plugin supports multi instance integration option. All values are mandatory, and if any of the keys or values are missing, the application fails to start.
+
+For single instance setup:
+
+```
+daiRelease:
+   instances:
+      - displayName: {name-of-first-instance} #
+        host: {host-of-first-instance} #http://digital-ai-1.release.com:4516
+        token: {token-of-first-instance}
+```
+For multi instance setup:
+
+```
+daiRelease:
+   instances:
+      - displayName: {name-of-first-instance} #
+        host: {host-of-first-instance} #http://digital-ai-1.release.com:4516
+        token: {token-of-first-instance}
+      - displayName: {name-of-second-instance}
+        host: {host-of-second-instance} #http://digital-ai-2.release.com:4516
+        token: {token-of-second-instance}
+```
+**Configuration Details:**
+* `displayName`: is used to display in UI for choosing instance.
+* `host`: is your release application host.
+* `token`: You must set an environment variable for your release application's API token. Create an account with read permissions and use the token from that account.
 
 **Supported Version**
 
@@ -86,14 +107,35 @@ In your **packages/backend/src/index.ts** make the following changes:
 
 ```
 
-3. Configure the release instance by adding the following to your app-config.yaml files**
+3. Configure the Release instance by adding the following to your app-config.yaml files.
 
-   ```
-   daiRelease:
-     host: { HOST } #http://digital-ai.release.com:4516
-     token: ${apiKey}
-   ```
-   ${apiKey} - Release API key
+ **Tip:** Release plugin supports multi instance integration option. All values are mandatory, and if any of the keys or values are missing, the application fails to start.
+
+For single instance setup:
+
+```
+daiRelease:
+   instances:
+      - displayName: {name-of-first-instance} #
+        host: {host-of-first-instance} #http://digital-ai-1.release.com:4516
+        token: {token-of-first-instance}
+```
+For multi instance setup:
+
+```
+daiRelease:
+   instances:
+      - displayName: {name-of-first-instance} #
+        host: {host-of-first-instance} #http://digital-ai-1.release.com:4516
+        token: {token-of-first-instance}
+      - displayName: {name-of-second-instance}
+        host: {host-of-second-instance} #http://digital-ai-2.release.com:4516
+        token: {token-of-second-instance}
+```
+**Configuration Details:**
+* `displayName`: is used to display in UI for choosing instance.
+* `host`: is your release application host.
+* `token`: You must set an environment variable for your release application's API token. Create an account with read permissions and use the token from that account.
 
 **Supported Version**
 
