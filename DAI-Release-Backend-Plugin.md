@@ -53,7 +53,7 @@ For single instance setup:
 ```
 daiRelease:
    instances:
-      - displayName: {name-of-first-instance} #
+      - name: {name-of-first-instance} #
         host: {host-of-first-instance} #http://digital-ai-1.release.com:4516
         token: {token-of-first-instance}
 ```
@@ -62,15 +62,15 @@ For multi instance setup:
 ```
 daiRelease:
    instances:
-      - displayName: {name-of-first-instance} #
+      - name: {name-of-first-instance} #
         host: {host-of-first-instance} #http://digital-ai-1.release.com:4516
         token: {token-of-first-instance}
-      - displayName: {name-of-second-instance}
+      - name: {name-of-second-instance}
         host: {host-of-second-instance} #http://digital-ai-2.release.com:4516
         token: {token-of-second-instance}
 ```
 **Configuration Details:**
-* `displayName`: is used to display in UI for choosing instance.
+* `name`: is used to display in UI for choosing instance.
 * `host`: is your release application host.
 * `token`: You must set an environment variable for your release application's API token. Create an account with read permissions and use the token from that account.
 
@@ -116,7 +116,7 @@ For single instance setup:
 ```
 daiRelease:
    instances:
-      - displayName: {name-of-first-instance} #
+      - name: {name-of-first-instance} #
         host: {host-of-first-instance} #http://digital-ai-1.release.com:4516
         token: {token-of-first-instance}
 ```
@@ -125,15 +125,15 @@ For multi instance setup:
 ```
 daiRelease:
    instances:
-      - displayName: {name-of-first-instance} #
+      - name: {name-of-first-instance} #
         host: {host-of-first-instance} #http://digital-ai-1.release.com:4516
         token: {token-of-first-instance}
-      - displayName: {name-of-second-instance}
+      - name: {name-of-second-instance}
         host: {host-of-second-instance} #http://digital-ai-2.release.com:4516
         token: {token-of-second-instance}
 ```
 **Configuration Details:**
-* `displayName`: is used to display in UI for choosing instance.
+* `name`: is used to display in UI for choosing instance.
 * `host`: is your release application host.
 * `token`: You must set an environment variable for your release application's API token. Create an account with read permissions and use the token from that account.
 
