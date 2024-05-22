@@ -24,7 +24,7 @@ When we are running the above command we will get the prompt to enter the applic
 
 ## Database Setup:
 
-As of now BacBackstage supportesBackstage supports in-memory and postgres
+As of now Backstage supports in-memory and postgres
 Postgres config setup in app-config.yaml [ we need to use .env in PROD setup with {} for credentials]
 
 <img width="594" alt="image-20231207-104808" src="https://github.com/digital-ai/backstage-release/assets/5483121/db812d3d-bb01-4ed2-8c8b-e1b48003fd5e">
