@@ -40,3 +40,29 @@ Initially these are the databases will be created auth, scaffolder, catalog and 
 If we want keep all those db’s in one schema we need use this propery under backend.
 
 pluginDivisionMode: schema   refer: https://backstage.io/docs/tutorials/switching-sqlite-postgres#using-a-single-database
+
+## Set Enviroment Variable:
+
+In app-config-*.yaml  files we have `${...}` variables. 
+
+ex: 
+<img width="352" alt="image-20240123-070611" src="https://github.com/digital-ai/backstage-release/assets/5483121/3c1bbcae-442f-4d7c-9abc-566814fa7a89">
+
+
+to get the values of `POSTGRES_HOST` and etc, we can use “env-cmd” package from npm.
+
+Steps: 
+  1. to install env-cmd do 
+    `yarn add env-cmd -W`
+
+  2. create .env file in root of backstage application and add the key and values.
+     ex 
+<img width="395" alt="image-20240123-071111" src="https://github.com/digital-ai/backstage-release/assets/5483121/1a82cdf9-df3a-422b-8a31-f8723ec35d68">
+
+  3. If we want to run directly using yarn dev command follow the below command. 
+     `env-cmd -f .env yarn dev`
+
+  4. If we have different environment files change the file name → 
+     `env-cmd -f .env-prod yarn dev`
+
+  5. If we want to set environment variable for any yarn command make prefix with `env-cmd -f .env`
