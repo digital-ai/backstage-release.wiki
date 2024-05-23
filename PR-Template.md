@@ -1,5 +1,3 @@
-### Template
-
 ## Release Checklist
 
 - All steps below must be completed prior to merging.
@@ -45,9 +43,9 @@ https://github.com/digital-ai/backstage-deploy/pull/37
 
 ### Sample PR Desc
 
-// TODO PR Description
-
 ```
+<<PR Description>>
+
 ## Release Checklist
 
 - All steps below must be completed before merging.
