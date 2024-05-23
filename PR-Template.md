@@ -33,3 +33,36 @@
 Resolves #XXXX
 Story-######
 Defect-######
+
+
+
+
+**Example PR:**
+https://github.com/digital-ai/backstage-deploy/pull/34
+https://github.com/digital-ai/backstage-deploy/pull/37
+
+**Sample PR desc:**
+
+// TODO PR Description
+
+## Release Checklist
+
+- All steps below must be completed before merging.
+
+## Author Checklist
+### Required
+- [ ] PR title should follow the correct format.
+- [ ] Checklist of **changes made** added to PR description
+- [ ] Related issue(s) linked to PR
+ 
+## Reviewer Checklist
+- [ ] Author checklist has been reviewed?
+- [ ] All acceptance criteria have been met from the linked issue
+- [ ] Run code locally and verify all changes
+
+
+## Related Issue(s)
+
+Resolves #XXXX
+Story-
+Defect-
