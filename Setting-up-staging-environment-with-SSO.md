@@ -66,3 +66,23 @@ Steps:
      `env-cmd -f .env-prod yarn dev`
 
   5. If we want to set environment variable for any yarn command make prefix with `env-cmd -f .env`
+
+
+## SSO Setup: [ POC: Gary Clow]
+
+Backstage supports many authentication providers [Authentication in Backstage | Backstage Software Catalog and Developer Platform](https://backstage.io/docs/auth/#built-in-authentication-providers) 
+
+We have used Microsoft Azure as authentication provider. Followed this doc [Microsoft Azure Authentication Provider | Backstage Software Catalog and Developer Platform](https://backstage.io/docs/auth/microsoft/provider) 
+
+All the authentication provider codes are in `core-plugin-api` package. 
+
+To setup backstage details in Azure share this doc [Microsoft Azure Authentication Provider | Backstage Software Catalog and Developer Platform](https://backstage.io/docs/auth/microsoft/provider#configure-app-registration-on-azure)  with SSO setup team. We need to provide
+
+## Redirect URI: `https://your-backstage.com/api/auth/microsoft/handler/frame` (for local dev, typically `http://localhost:7007/api/auth/microsoft/handler/frame`)
+
+Redirect URI will be configured in Azure and they will provide the below keys taken from Azure Portal 
+
+* `clientId`: Application (client) ID, found on App Registration > Overview
+* `clientSecret`: Secret, found on App Registration > Certificates & secrets
+* `tenantId`: Directory (tenant) ID, found on App Registration > Overview
+* `domainHint` (optional): Typically the same as `tenantId`. Leave blank if your app registration is multi tenant. When specified, this reduces login friction for users with accounts in multiple tenants by automatically filtering away accounts from other tenants.
