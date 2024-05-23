@@ -78,7 +78,8 @@ All the authentication provider codes are in `core-plugin-api` package.
 
 To setup backstage details in Azure share this doc [Microsoft Azure Authentication Provider | Backstage Software Catalog and Developer Platform](https://backstage.io/docs/auth/microsoft/provider#configure-app-registration-on-azure)  with SSO setup team. We need to provide
 
-## Redirect URI: `https://your-backstage.com/api/auth/microsoft/handler/frame` (for local dev, typically `http://localhost:7007/api/auth/microsoft/handler/frame`)
+### Redirect URI: 
+`https://your-backstage.com/api/auth/microsoft/handler/frame` (for local dev, typically `http://localhost:7007/api/auth/microsoft/handler/frame`)
 
 Redirect URI will be configured in Azure and they will provide the below keys taken from Azure Portal 
 
@@ -86,3 +87,19 @@ Redirect URI will be configured in Azure and they will provide the below keys ta
 * `clientSecret`: Secret, found on App Registration > Certificates & secrets
 * `tenantId`: Directory (tenant) ID, found on App Registration > Overview
 * `domainHint` (optional): Typically the same as `tenantId`. Leave blank if your app registration is multi tenant. When specified, this reduces login friction for users with accounts in multiple tenants by automatically filtering away accounts from other tenants.
+
+We need to add the auth provider information in app-config.*.yaml
+
+![image](https://github.com/digital-ai/backstage-release/assets/5483121/cf8837de-564a-4b20-8e03-4c81d0abd2e3)
+
+
+We can add Microsoft Azure as login provider in Backstage frontend. To add the provider to the frontend, add the `microsoftAuthApiRef` reference and `SignInPage`
+
+In `packages/app/src/App.tsx` file add the below code under `createApp`
+
+<img width="458" alt="image" src="https://github.com/digital-ai/backstage-release/assets/5483121/6879a8d1-5467-4b23-999a-acfa2774efff">
+
+after this change we will get the signin page like this 
+
+<img width="954" alt="image-20231220-090710" src="https://github.com/digital-ai/backstage-release/assets/5483121/95bde885-b5ae-4630-981c-1d48745dcead">
+
