@@ -88,7 +88,7 @@ Redirect URI will be configured in Azure and they will provide the below keys ta
 * `tenantId`: Directory (tenant) ID, found on App Registration > Overview
 * `domainHint` (optional): Typically the same as `tenantId`. Leave blank if your app registration is multi tenant. When specified, this reduces login friction for users with accounts in multiple tenants by automatically filtering away accounts from other tenants.
 
-We need to add the auth provider information in app-config.*.yaml
+We need to add the auth provider information in app-config.*.yaml under `auth.providers`
 
 ![image](https://github.com/digital-ai/backstage-release/assets/5483121/cf8837de-564a-4b20-8e03-4c81d0abd2e3)
 
@@ -107,4 +107,10 @@ Auth Microsoft provider code needs to be added in backend.
 https://backstage.io/docs/backend-system/building-backends/migrating/#the-auth-plugin
 
 ![image](https://github.com/digital-ai/backstage-release/assets/5483121/6689f151-d88c-4513-9980-26c3bae805f7)
+
+### Deploy plugin installation step:
+The following section helps you add the Digital.ai Deploy backend plugin.
+
+#### Prerequisites
+You need to set up the [Dai Deploy backend plugin](https://www.npmjs.com/package/@digital-ai/plugin-dai-deploy-backend) first before installing deploy frontend.
 
