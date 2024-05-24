@@ -108,9 +108,17 @@ https://backstage.io/docs/backend-system/building-backends/migrating/#the-auth-p
 
 ![image](https://github.com/digital-ai/backstage-release/assets/5483121/6689f151-d88c-4513-9980-26c3bae805f7)
 
-### Deploy plugin installation step:
+### *Deploy plugin installation step:
 The following section helps you add the Digital.ai Deploy backend plugin.
 
 #### Prerequisites
 You need to set up the [Dai Deploy backend plugin](https://www.npmjs.com/package/@digital-ai/plugin-dai-deploy-backend) first before installing deploy frontend.
 
+1. Run the following command from the Backstage root directory:
+`yarn --cwd packages/backend add @digital-ai/plugin-dai-deploy-backend`
+
+2 In `packages/backend/src/index.ts` make the following changes:
+![image](https://github.com/digital-ai/backstage-release/assets/5483121/e77d8f05-e779-4313-a6df-1c09aae6a804)
+
+add this line in as referred in above image 
+`backend.add(import('@digital-ai/plugin-dai-deploy-backend'));`
