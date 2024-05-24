@@ -103,3 +103,8 @@ after this change we will get the signin page like this
 
 <img width="954" alt="image-20231220-090710" src="https://github.com/digital-ai/backstage-release/assets/5483121/95bde885-b5ae-4630-981c-1d48745dcead">
 
+Auth Microsoft provider code needs to be added in backend.
+https://backstage.io/docs/backend-system/building-backends/migrating/#the-auth-plugin
+
+![image](https://github.com/digital-ai/backstage-release/assets/5483121/6689f151-d88c-4513-9980-26c3bae805f7)
+
