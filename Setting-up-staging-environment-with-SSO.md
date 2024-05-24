@@ -333,6 +333,7 @@ import {ReleaseSvgIcon} from '@digital-ai/plugin-dai-release';
 yarn run dev
 ```
 4. To start,stop, restart backstage as service use the below commands
+
 to start  
 ```
 sudo systemctl start backstage
@@ -348,7 +349,4 @@ to restart
 sudo systemctl restart backstage
 ```
 
-
-
-
-
+##### Backstage service file path ```/etc/systemd/system/backstage.service```
