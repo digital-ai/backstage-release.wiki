@@ -130,6 +130,58 @@ const backend = createBackend();
 backend.add(import('@backstage/plugin-auth-backend'));
 backend.add(import('@backstage/plugin-auth-backend-module-microsoft-provider'));
 ```
+
+If you want to add custom resolver use the below code instead of adding `@backstage/plugin-auth-backend-module-microsoft-provider`
+
+in file ` /home/backstage/dai-backstage/packages/backend/src/index.ts `
+
+```
+
+const customAuth = createBackendModule({
+    // This ID must be exactly "auth" because that's the plugin it targets
+    pluginId: 'auth',
+    // This ID must be unique, but can be anything
+    moduleId: 'custom-auth-provider',
+    register(reg) {
+        reg.registerInit({
+            deps: { providers: authProvidersExtensionPoint },
+            async init({ providers }) {
+                providers.registerProvider({
+                    providerId: 'microsoft',
+                    factory: createOAuthProviderFactory({
+                        authenticator: microsoftAuthenticator,
+                        async signInResolver({profile}, ctx) {
+                            if (!profile.email) {
+                                throw new Error(
+                                    'Login failed, user does not contain an email',
+                                );
+                            }
+                            const [localPart] = profile.email.split('@');
+
+                            const userEntityRef = stringifyEntityRef({
+                                kind: 'User',
+                                name: localPart,
+                                namespace: DEFAULT_NAMESPACE,
+                            });
+
+                            return ctx.issueToken({
+                                claims: {
+                                    sub: userEntityRef,
+                                    ent: [userEntityRef],
+                                }
+                            })
+                        },
+                    }),
+                });
+            },
+        });
+    },
+});
+backend.add(customAuth);
+
+
+```
+
 --------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ### *Deploy plugin installation step:
