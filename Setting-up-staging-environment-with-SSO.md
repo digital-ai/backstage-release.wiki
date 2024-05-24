@@ -314,7 +314,7 @@ const routes = (
         <Route path="/dai-release" element={<DaiReleasePage/>}/>
 ```
 
-3. Add Digital.ai Release to your app Sidebar:
+3. Add Digital.ai Release to your app Sidebar in file `/home/backstage/dai-backstage/packages/app/src/components/Root/Root.tsx`:
 
 ```
 import {ReleaseSvgIcon} from '@digital-ai/plugin-dai-release';
