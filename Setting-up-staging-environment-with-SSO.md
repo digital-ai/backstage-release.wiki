@@ -328,13 +328,25 @@ import {ReleaseSvgIcon} from '@digital-ai/plugin-dai-release';
 <img width="685" alt="image" src="https://github.com/digital-ai/backstage-release/assets/5483121/8f62f5f3-0d7a-4704-9900-1ba224daf875">
 
 2. In root directory we have .env file with environment variables, this env-cmd package used to load the values into the application yaml. 
-3. To run the application use ```yarn run dev```
+3. To run the application use 
+```
+yarn run dev
+```
 4. To start,stop, restart backstage as service use the below commands
-to start  ```sudo systemctl start backstage```
+to start  
+```
+sudo systemctl start backstage
+```
 
-to stop ```sudo systemctl stop backstage```
+to stop 
+```
+sudo systemctl stop backstage
+```
 
-to restart ```sudo systemctl restart backstage```
+to restart 
+```
+sudo systemctl restart backstage
+```
 
 
 
