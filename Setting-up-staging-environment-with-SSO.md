@@ -97,7 +97,24 @@ We can add Microsoft Azure as login provider in Backstage frontend. To add the p
 
 In `packages/app/src/App.tsx` file add the below code under `createApp`
 
-<img width="458" alt="image" src="https://github.com/digital-ai/backstage-release/assets/5483121/6879a8d1-5467-4b23-999a-acfa2774efff">
+```
+components: {
+    SignInPage: props => (
+        <SignInPage
+            {...props}
+            providers={[
+                'guest',
+                {
+                    id: 'microsoft-auth-provider',
+                    title: 'Microsoft',
+                    message: 'Sign in using Microsoft',
+                    apiRef: microsoftAuthApiRef,
+                },
+            ]}
+        />
+    ),
+}
+```
 
 after this change we will get the signin page like this 
 
@@ -106,7 +123,13 @@ after this change we will get the signin page like this
 Auth Microsoft provider code needs to be added in backend.
 https://backstage.io/docs/backend-system/building-backends/migrating/#the-auth-plugin
 
-![image](https://github.com/digital-ai/backstage-release/assets/5483121/6689f151-d88c-4513-9980-26c3bae805f7)
+in file `packages/backend/src/index.ts`
+
+```
+const backend = createBackend();
+backend.add(import('@backstage/plugin-auth-backend'));
+backend.add(import('@backstage/plugin-auth-backend-module-microsoft-provider'));
+```
 
 ### *Deploy plugin installation step:
 
@@ -126,23 +149,74 @@ add this line in as referred in above image
 `backend.add(import('@digital-ai/plugin-dai-deploy-backend'));`
 
 3. Configure the deploy instance by adding the following to your app-config.yaml files.
-<code>
+```
 daiDeploy:
   host: ${deploy-instance-url} #http://deploy-hostname:4516
   username: ${username}
   password: ${password}
-</code>
+```
 Note: username and password must be set as environment variables.
 
 _The following section helps you add the Digital.ai Deploy frontend plugin_
 
-1. Run the following command from the Backstage root directory:
+##### 1. Run the following command from the Backstage root directory:
 `yarn --cwd packages/app add @digital-ai/plugin-dai-deploy`
 
-2. Add the DaiDeployEntityDeploymentsContent extension to your entity pages:
-![image](https://github.com/digital-ai/backstage-release/assets/5483121/d521db40-b7f9-4f84-bd29-a4c4e9bec1f0)
+##### 2. Add the DaiDeployEntityDeploymentsContent extension to your entity pages:
 
-you can get the code referrence from https://github.com/digital-ai/backstage-deploy/tree/main/plugins/dai-deploy#2-add-the-daideployentitydeploymentscontent-extension-to-your-entity-pages
+```
+// For example in the CI/CD section
+// packages/app/src/components/catalog/EntityPage.tsx
+import {
+  DaiDeployEntityDeploymentsContent
+} from '@digital-ai/plugin-dai-deploy';
+
+const cicdContent = (
+  <EntitySwitch>
+    // ...
+    <EntitySwitch.Case>
+        <DaiDeployEntityDeploymentsContent />
+    </EntitySwitch.Case>
+    // ...
+  </EntitySwitch>
+
+// For example to create a new section "Deploy" in entity page
+// packages/app/src/components/catalog/EntityPage.tsx
+import {
+  DaiDeployEntityDeploymentsContent
+} from '@digital-ai/plugin-dai-deploy';
+
+const serviceEntityPage = (
+  <EntityLayout>
+// ...
+<EntityLayout.Route path="/deploy" title="Deploy">
+      	<DaiDeployEntityDeploymentsContent />
+               </EntityLayout.Route>
+// ...
+  </EntityLayout>
+
+const websiteEntityPage = (
+  <EntityLayout>
+// ...
+<EntityLayout.Route path="/deploy" title="Deploy">
+      <DaiDeployEntityDeploymentsContent />
+    </EntityLayout.Route>
+// ...
+  </EntityLayout>
+```
 
 
+#####   3. Add an annotation to your catalog-info.yaml files. For example
+```yaml
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  # ...
+  annotations:
+     dai-deploy/ci-id: '<ci-name>'
+spec:
+  type: service
+  # ...
+```
+Note: ci-name is your application name in Deploy.
 
