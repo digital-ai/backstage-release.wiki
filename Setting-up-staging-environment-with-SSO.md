@@ -234,7 +234,7 @@ Note: ci-name is your application name in Deploy.
 
 ### *Release plugin installation step:
 
-####_The following section helps you add the Digital.ai Release backend plugin._
+#### _The following section helps you add the Digital.ai Release backend plugin._
 
 #### Prerequisites
 You need to set up the [Dai Release backend plugin](https://www.npmjs.com/package/@digital-ai/plugin-dai-release-backend) first before installing deploy frontend.
@@ -291,3 +291,32 @@ Configuration Details:
 - `host` will be your release application host.
 - `token` environment variable must be set, that is your release application api token. Create an account with read permission and use that.
 
+
+#### _The following section helps you add the Digital.ai Release frontend plugin._
+
+1. Run the following command from the Backstage root directory:
+
+```shell
+yarn --cwd packages/app add @digital-ai/plugin-dai-release
+```
+
+2. Add the `DaiReleasePage` extension to your `App.tsx`:
+
+Modify your app routes in `App.tsx` to include the `ReleaseHomePage` component exported from the plugin, for example:
+
+```tsx
+// In packages/app/src/App.tsx
+import {DaiReleasePage} from '@digital-ai/plugin-dai-release';
+
+const routes = (
+     <FlatRoutes>
+        {/* ...other routes */}
+        <Route path="/dai-release" element={<DaiReleasePage/>}/>
+```
+
+3. Add Digital.ai Release to your app Sidebar:
+
+```
+import {ReleaseSvgIcon} from '@digital-ai/plugin-dai-release';
+
+<SidebarItem icon={ReleaseSvgIcon} to="dai-release" text="Dai Release" />
