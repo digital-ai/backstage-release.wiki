@@ -323,16 +323,20 @@ import {ReleaseSvgIcon} from '@digital-ai/plugin-dai-release';
 ```
 
 ### Run the backstage app:
-1. In package.json we already added `env-cmd -f .env ` as prefix in run commands. 
-
-<img width="685" alt="image" src="https://github.com/digital-ai/backstage-release/assets/5483121/8f62f5f3-0d7a-4704-9900-1ba224daf875">
-
+1. In package.json we can see all the application run commands. 
 2. In root directory we have .env file with environment variables, this env-cmd package used to load the values into the application yaml. 
 3. To run the application use 
 ```
 yarn run dev
 ```
-4. To start,stop, restart backstage as service use the below commands
+4. If you want to use .env file use the below command
+`env-cmd -f .env ` as prefix in run command
+
+```
+env-cmd -f .env yarn run dev
+```
+
+5. To start,stop, restart backstage as service use the below commands
 
 to start  
 ```
