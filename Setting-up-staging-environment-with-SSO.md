@@ -118,7 +118,16 @@ You need to set up the [Dai Deploy backend plugin](https://www.npmjs.com/package
 `yarn --cwd packages/backend add @digital-ai/plugin-dai-deploy-backend`
 
 2 In `packages/backend/src/index.ts` make the following changes:
+
 ![image](https://github.com/digital-ai/backstage-release/assets/5483121/e77d8f05-e779-4313-a6df-1c09aae6a804)
 
 add this line in as referred in above image 
 `backend.add(import('@digital-ai/plugin-dai-deploy-backend'));`
+
+3. Configure the deploy instance by adding the following to your app-config.yaml files.
+<code>
+daiDeploy:
+  host: <<deploy-instance-url>> #http://deploy-hostname:4516
+  username: ${username}
+  password: ${password}
+</code>
