@@ -130,10 +130,11 @@ const backend = createBackend();
 backend.add(import('@backstage/plugin-auth-backend'));
 backend.add(import('@backstage/plugin-auth-backend-module-microsoft-provider'));
 ```
+--------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ### *Deploy plugin installation step:
 
-_The following section helps you add the Digital.ai Deploy backend plugin._
+####_The following section helps you add the Digital.ai Deploy backend plugin._
 
 #### Prerequisites
 You need to set up the [Dai Deploy backend plugin](https://www.npmjs.com/package/@digital-ai/plugin-dai-deploy-backend) first before installing deploy frontend.
@@ -163,7 +164,7 @@ daiDeploy:
 ```
 Note: username and password must be set as environment variables.
 
-_The following section helps you add the Digital.ai Deploy frontend plugin_
+#### _The following section helps you add the Digital.ai Deploy frontend plugin_
 
 ##### 1. Run the following command from the Backstage root directory:
 
@@ -229,3 +230,19 @@ spec:
 ```
 Note: ci-name is your application name in Deploy.
 
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+### *Release plugin installation step:
+
+####_The following section helps you add the Digital.ai Release backend plugin._
+
+#### Prerequisites
+You need to set up the [Dai Release backend plugin](https://www.npmjs.com/package/@digital-ai/plugin-dai-release-backend) first before installing deploy frontend.
+
+1. Run the following command from the Backstage root directory:
+
+```
+yarn --cwd packages/backend add @digital-ai/plugin-dai-release-backend
+```
+
+2 In `packages/backend/src/index.ts` make the following changes:
