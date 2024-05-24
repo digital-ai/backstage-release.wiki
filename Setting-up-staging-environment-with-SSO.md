@@ -139,14 +139,20 @@ _The following section helps you add the Digital.ai Deploy backend plugin._
 You need to set up the [Dai Deploy backend plugin](https://www.npmjs.com/package/@digital-ai/plugin-dai-deploy-backend) first before installing deploy frontend.
 
 1. Run the following command from the Backstage root directory:
-```yarn --cwd packages/backend add @digital-ai/plugin-dai-deploy-backend```
+
+```
+yarn --cwd packages/backend add @digital-ai/plugin-dai-deploy-backend
+```
 
 2 In `packages/backend/src/index.ts` make the following changes:
 
 ![image](https://github.com/digital-ai/backstage-release/assets/5483121/e77d8f05-e779-4313-a6df-1c09aae6a804)
 
 add this line in as referred in above image 
-```backend.add(import('@digital-ai/plugin-dai-deploy-backend'));```
+
+```
+backend.add(import('@digital-ai/plugin-dai-deploy-backend'));
+```
 
 3. Configure the deploy instance by adding the following to your app-config.yaml files.
 ```
@@ -160,7 +166,10 @@ Note: username and password must be set as environment variables.
 _The following section helps you add the Digital.ai Deploy frontend plugin_
 
 ##### 1. Run the following command from the Backstage root directory:
-```yarn --cwd packages/app add @digital-ai/plugin-dai-deploy```
+
+```
+yarn --cwd packages/app add @digital-ai/plugin-dai-deploy
+```
 
 ##### 2. Add the DaiDeployEntityDeploymentsContent extension to your entity pages:
 
