@@ -435,3 +435,36 @@ sudo systemctl restart backstage
 ```
 
 ##### Backstage service file path ```/etc/systemd/system/backstage.service```
+
+## Upgrade the Deploy and Release Plugin
+
+1. To upgrade frontend or backend or common plugin in Deploy or Release use the below command.
+
+#### Backend: Deploy or Release
+
+```
+yarn --cwd packages/backend add @digital-ai/plugin-dai-deploy-backend@{MENTION-LATEST-VERSION}
+```
+
+```
+yarn --cwd packages/backend add @digital-ai/plugin-dai-release-backend@{MENTION-LATEST-VERSION}
+```
+{MENTION-LATEST-VERSION} replace with required plugin version. 
+
+#### Frontend: Deploy or Release
+
+```
+yarn --cwd packages/app add @digital-ai/plugin-dai-deploy@{MENTION-LATEST-VERSION}
+```
+
+```
+yarn --cwd packages/app add @digital-ai/plugin-dai-release@{MENTION-LATEST-VERSION}
+```
+{MENTION-LATEST-VERSION} replace with required plugin version. 
+
+
+2. If any code update required do that as per the details mentioned in the document.
+
+
+TODO:
+Backstage upgrade
