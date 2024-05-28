@@ -67,6 +67,35 @@ Steps:
 
   5. If we want to set environment variable for any yarn command make prefix with `env-cmd -f .env`
 
+## Set SSL - https for backstage
+1. Need crt and key for to enable https
+2. In app-config.*.yaml file certificate details should be mentioned in 2 places. Under "app" and "backend"
+
+```
+
+app:
+  title: Scaffolded Backstage App
+  baseUrl: ${APP_BASEURL}
+  https:
+    certificate:
+      cert: ${HTTPS_CERT_PATH}
+      key:  ${HTTPS_KEY_PATH}
+
+```
+
+```
+backend:
+  https:
+    certificate:
+      cert:
+        $file: ${HTTPS_CERT_PATH}
+      key:
+        $file: ${HTTPS_KEY_PATH}
+
+```
+
+here `HTTPS_CERT_PATH` and `HTTPS_KEY_PATH` are the environment variabled contains the ssl certificate path.
+
 
 ## SSO Setup: [ POC: Gary Clow]
 
